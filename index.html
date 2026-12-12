@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive First Aid Assistant — access immediate first-aid guidance and learn Python programming concepts in real time.">
+    <title>First Aid Assistant — Clinical Support & Education</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background Mesh -->
+    <div class="bg-mesh" aria-hidden="true">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+        <div class="mesh-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="app-header" role="banner">
+        <div class="header-inner">
+            <div class="header-logo">
+                <div class="logo-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M12 8v8M8 12h8" />
+                    </svg>
+                </div>
+                <span class="logo-title">FirstAid<strong>AI</strong></span>
+            </div>
+
+            <nav class="nav-menu" role="navigation" aria-label="Main navigation">
+                <a href="#" class="nav-link active" data-target="page-home" id="nav-home">Home</a>
+                <a href="#" class="nav-link" data-target="page-assistant" id="nav-assistant">Assistant</a>
+            </nav>
+
+            <div class="header-controls">
+                <button id="toggle-learning" class="control-pill" title="Toggle Python Learning Panel"
+                    aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <span>Learn <span class="status-val">OFF</span></span>
+                </button>
+                <button id="toggle-dark" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+                    <svg class="moon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-container" role="main">
+
+        <!-- ===== PAGE: HOME ===== -->
+        <section id="page-home" class="app-page active" aria-label="Home">
+
+            <!-- Hero -->
+            <div class="hero-wrapper">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        Clinical Support &amp; Python Education
+                    </div>
+                    <h1 class="hero-title">
+                        Your Interactive<br>
+                        <span class="gradient-text">First Aid</span> Assistant
+                    </h1>
+                    <p class="hero-subtitle">
+                        Access medically-informed first-aid procedures for real emergencies,
+                        while understanding the Python code that powers every decision.
+                    </p>
+                    <div class="hero-cta-row">
+                        <button class="btn btn-primary btn-lg" id="btn-start-home"
+                            aria-label="Start the First Aid Assistant">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
+                            Start Assistant
+                        </button>
+                        <button class="btn btn-ghost btn-lg" onclick="document.getElementById('nav-assistant').click()">
+                            View Demo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Stats -->
+                <div class="hero-stats-grid">
+                    <div class="stat-chip">
+                        <span class="stat-chip-number">7</span>
+                        <span class="stat-chip-label">Emergency Types</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-number">30+</span>
+                        <span class="stat-chip-label">First Aid Steps</span>
+                    </div>
+                    <div class="stat-chip">
+                        <span class="stat-chip-number">6</span>
+                        <span class="stat-chip-label">Python Concepts</span>
+                    </div>
+                    <div class="stat-chip stat-chip-accent">
+                        <span class="stat-chip-number">108</span>
+                        <span class="stat-chip-label">Emergency Number</span>
+                    </div>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="feature-cards-row">
+                    <div class="feature-card">
+                        <div class="feature-card-icon icon-teal" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="feature-card-title">Guided Steps</h3>
+                            <p class="feature-card-desc">Step-by-step procedures tailored to severity</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-icon icon-blue" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="feature-card-title">Python Learning</h3>
+                            <p class="feature-card-desc">Understand OOP &amp; logic behind the app</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-icon icon-red" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 11.9 19.79 19.79 0 0 1 1.12 3.23 2 2 0 0 1 3.1 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16.92z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="feature-card-title">Emergency Ready</h3>
+                            <p class="feature-card-desc">Instant contact — Emergency: 108</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="disclaimer-bar" role="note" aria-label="Disclaimer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    <span><strong>Disclaimer:</strong> This app is for educational purposes only. Always call
+                        <strong>108</strong> or seek professional medical help in a real emergency.</span>
+                </div>
+            </div>
+
+        </section><!-- /#page-home -->
+
+        <!-- ===== PAGE: ASSISTANT ===== -->
+        <section id="page-assistant" class="app-page" aria-label="First Aid Assistant">
+            <div class="assistant-split-wrapper" id="assistant-split-wrapper">
+
+                <!-- Main Panel -->
+                <div class="assistant-main-panel" role="region" aria-label="Assistant workspace">
+
+                    <!-- Progress Indicator -->
+                    <div class="progress-bar-wrap" aria-hidden="true">
+                        <div class="progress-bar-inner" id="progress-bar"></div>
+                    </div>
+
+                    <!-- Screen 1: User Details -->
+                    <div id="screen-user-details" class="assistant-screen active" aria-label="Step 1: User Details">
+                        <div class="screen-header">
+                            <span class="step-indicator">Step 1 of 6</span>
+                            <h2 class="screen-title">Who needs help?</h2>
+                            <p class="screen-desc">Enter your basic information to begin the guided first-aid flow.</p>
+                        </div>
+                        <form id="form-user-details" class="details-form" onsubmit="event.preventDefault();" novalidate>
+                            <div class="form-field">
+                                <label for="user-name" class="form-label">Full Name</label>
+                                <div class="input-wrap">
+                                    <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                    <input type="text" id="user-name" required placeholder="e.g. Riona Varghese"
+                                        autocomplete="name" aria-required="true">
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="user-age" class="form-label">Age (Years)</label>
+                                <div class="input-wrap">
+                                    <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
+                                    </svg>
+                                    <input type="number" id="user-age" required min="1" max="120" placeholder="e.g. 25"
+                                        aria-required="true">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-full" id="btn-user-next"
+                                    aria-label="Continue to emergency selection">
+                                    Continue
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Screen 2: Emergency Grid -->
+                    <div id="screen-emergency-select" class="assistant-screen" aria-label="Step 2: Select Emergency">
+                        <div class="screen-header">
+                            <span class="step-indicator">Step 2 of 6</span>
+                            <h2 class="screen-title">Select Emergency Type</h2>
+                            <p class="screen-desc">Choose the situation that best matches the current emergency.</p>
+                        </div>
+                        <div class="emergency-grid" id="emergency-cards-container" role="list"
+                            aria-label="Emergency types"></div>
+                    </div>
+
+                    <!-- Screen 3: Assessment -->
+                    <div id="screen-assessment" class="assistant-screen" aria-label="Step 3: Assessment">
+                        <div class="screen-header">
+                            <span class="step-indicator">Step 3 of 6</span>
+                            <h2 class="screen-title">Quick Assessment</h2>
+                            <p class="screen-desc" id="assessment-subtitle">Answer to get precise, situation-specific
+                                first-aid guidance.</p>
+                        </div>
+                        <div class="assessment-box">
+                            <div class="assessment-context">
+                                <span class="context-tag" id="assessment-emergency-badge">Burn</span>
+                                <span class="context-label">Selected Emergency</span>
+                            </div>
+                            <h3 class="assessment-question" id="assessment-question-text">Is it a Minor Burn or a Major
+                                Burn?</h3>
+                            <div class="assessment-options" id="assessment-options-container" role="group"
+                                aria-label="Assessment options"></div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 4: Results -->
+                    <div id="screen-result" class="assistant-screen" aria-label="Step 4: First Aid Guidance">
+                        <div class="screen-header">
+                            <span class="step-indicator">Step 4 of 6</span>
+                            <h2 class="screen-title">First Aid Guidance</h2>
+                            <p class="screen-desc">Follow these steps in order. Stay calm and act quickly.</p>
+                        </div>
+                        <div class="results-layout">
+                            <div class="results-col">
+                                <div class="results-section">
+                                    <div class="section-label section-label-green">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                        Immediate Actions
+                                    </div>
+                                    <div class="steps-list" id="result-steps-list" aria-label="First aid steps"></div>
+                                </div>
+                                <div class="results-section">
+                                    <div class="section-label section-label-red">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <line x1="18" y1="6" x2="6" y2="18" />
+                                            <line x1="6" y1="6" x2="18" y2="18" />
+                                        </svg>
+                                        Do NOT Do These
+                                    </div>
+                                    <div class="steps-list" id="result-avoid-list" aria-label="Things to avoid"></div>
+                                </div>
+                            </div>
+                            <div class="results-sidebar">
+                                <div class="emergency-contact-card" role="complementary" aria-label="Emergency contact">
+                                    <div class="ec-icon-wrap" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 11.9 19.79 19.79 0 0 1 1.12 3.23 2 2 0 0 1 3.1 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16.92z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="ec-label">Emergency Services (India)</p>
+                                        <p class="ec-number">108</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="screen-footer">
+                            <button class="btn btn-primary" id="btn-result-next">
+                                Continue
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen 5: Another Emergency -->
+                    <div id="screen-another-emergency" class="assistant-screen" aria-label="Step 5: Another Emergency">
+                        <div class="screen-header">
+                            <span class="step-indicator">Step 5 of 6</span>
+                            <h2 class="screen-title">What's Next?</h2>
+                            <p class="screen-desc">Do you need guidance for another emergency, or are you ready to view
+                                your session report?</p>
+                        </div>
+                        <div class="choice-cards-row">
+                            <button class="choice-card choice-card-primary" id="btn-another-yes">
+                                <div class="choice-card-icon" aria-hidden="true">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                                    </svg>
+                                </div>
+                                <h3>Another Emergency</h3>
+                                <p>Look up another situation</p>
+                            </button>
+                            <button class="choice-card choice-card-secondary" id="btn-another-no">
+                                <div class="choice-card-icon" aria-hidden="true">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                        <polyline points="10 9 9 9 8 9" />
+                                    </svg>
+                                </div>
+                                <h3>View Session Report</h3>
+                                <p>See your full activity summary</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen 6: Session Summary -->
+                    <div id="screen-summary" class="assistant-screen" aria-label="Step 6: Session Summary">
+                        <div class="screen-header">
+                            <span class="step-indicator">Step 6 of 6</span>
+                            <h2 class="screen-title">Session Report</h2>
+                            <p class="screen-desc">A complete record of your session — mirroring the Python
+                                <code>report()</code> output.
+                            </p>
+                        </div>
+
+                        <div class="summary-wrapper">
+                            <!-- User Profile Card -->
+                            <div class="summary-profile-card">
+                                <div class="summary-avatar" aria-hidden="true">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                </div>
+                                <div class="summary-user-info">
+                                    <h3 id="summary-user-name">User Name</h3>
+                                    <p id="summary-user-age">Age: --</p>
+                                </div>
+                                <div class="summary-badge">Session Complete</div>
+                            </div>
+
+                            <!-- Stats Grid -->
+                            <div class="summary-stats">
+                                <div class="summary-stat-box">
+                                    <span class="ssb-value" id="stat-total-viewed">0</span>
+                                    <span class="ssb-label">Emergencies Viewed</span>
+                                </div>
+                                <div class="summary-stat-box">
+                                    <span class="ssb-value" id="stat-total-steps">0</span>
+                                    <span class="ssb-label">Total Steps Shown</span>
+                                </div>
+                                <div class="summary-stat-box">
+                                    <span class="ssb-value" id="stat-max-steps">0</span>
+                                    <span class="ssb-label">Max Steps / Emergency</span>
+                                </div>
+                                <div class="summary-stat-box">
+                                    <span class="ssb-value" id="stat-min-steps">0</span>
+                                    <span class="ssb-label">Min Steps / Emergency</span>
+                                </div>
+                            </div>
+
+                            <!-- History & Metadata Row -->
+                            <div class="summary-data-row">
+                                <div class="summary-data-card">
+                                    <h4 class="data-card-title">Emergencies Looked Up</h4>
+                                    <ul class="summary-list" id="summary-history-list"
+                                        aria-label="History of emergencies viewed"></ul>
+                                </div>
+                                <div class="summary-data-card">
+                                    <h4 class="data-card-title">Python Return Metadata</h4>
+                                    <table class="metadata-table"
+                                        aria-label="Return metadata from Python report function">
+                                        <thead>
+                                            <tr>
+                                                <th>Property</th>
+                                                <th>Value</th>
+                                                <th>Type</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>User</td>
+                                                <td id="meta-user">--</td>
+                                                <td><code>str</code></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Age</td>
+                                                <td id="meta-age">--</td>
+                                                <td><code>int</code></td>
+                                            </tr>
+                                            <tr>
+                                                <td>History Type</td>
+                                                <td id="meta-history-type">list</td>
+                                                <td><code>type</code></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Thank You Banner -->
+                            <div class="thankyou-banner">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                                </svg>
+                                <div>
+                                    <h3>Thank You — Stay Safe!</h3>
+                                    <p>This session was designed for Python &amp; Web Dev educational use. In any real
+                                        emergency, call 108 immediately.</p>
+                                </div>
+                            </div>
+
+                            <div class="screen-footer center">
+                                <button class="btn btn-primary" id="btn-restart-assistant">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                                    </svg>
+                                    Start New Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /.assistant-main-panel -->
+
+                <!-- Learning Panel Sidebar -->
+                <aside class="assistant-learning-panel" role="complementary" aria-label="Python Learning Console">
+                    <div class="learning-header">
+                        <div class="learning-header-left">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                            </svg>
+                            Python Learning Console
+                        </div>
+                        <span class="live-badge" aria-hidden="true">LIVE</span>
+                    </div>
+
+                    <div class="learning-body">
+                        <!-- Code Block -->
+                        <div class="learning-block">
+                            <div class="code-editor-chrome">
+                                <div class="chrome-dots" aria-hidden="true">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="chrome-filename">first_aid.py</span>
+                            </div>
+                            <pre
+                                class="code-pre"><code id="learning-code-block" class="language-python"># Select an emergency to load relevant code...</code></pre>
+                        </div>
+
+                        <!-- Explanation -->
+                        <div class="learning-block">
+                            <p class="learning-block-label">Explanation</p>
+                            <div class="explanation-box" id="learning-explanation">
+                                Select an emergency or step to view a detailed explanation.
+                            </div>
+                        </div>
+
+                        <!-- Concepts -->
+                        <div class="learning-block">
+                            <p class="learning-block-label">Python Concepts Covered</p>
+                            <div class="concept-badges" id="learning-concepts-list" aria-label="Python concepts"></div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </section><!-- /#page-assistant -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer" role="contentinfo">
+        <div class="footer-inner">
+            <span>© 2026 <strong>FirstAidAI</strong> — Python &amp; Web Dev Educational Viva</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span>Emergency: <strong>108</strong></span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span>Stay Safe</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
